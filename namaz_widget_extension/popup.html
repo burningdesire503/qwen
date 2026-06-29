@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Namaz Widget</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="widget-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="date-section">
+        <div class="date" id="date">--</div>
+        <div class="hijri-date" id="hijri-date">--</div>
+        <div class="clock" id="clock">--:-- --</div>
+        <div class="city-name" id="city-name">Select City</div>
+      </div>
+    </div>
+
+    <div class="separator"></div>
+
+    <!-- Weather Card -->
+    <div class="weather-card">
+      <div class="weather-main">
+        <span class="weather-icon" id="weather-icon">🌤</span>
+        <div class="weather-info">
+          <div class="weather-temp" id="weather-temp">--°C</div>
+          <div class="weather-feels" id="weather-feels">Feels --°C</div>
+        </div>
+        <div class="weather-detail" id="weather-detail">💧 --%</div>
+      </div>
+    </div>
+
+    <div class="separator"></div>
+
+    <!-- Prayer Times -->
+    <div class="prayer-list" id="prayer-list">
+      <!-- Prayer rows will be inserted here -->
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <button class="settings-btn" id="settings-btn">⚙ Settings</button>
+      <span class="source-text">Aladhan · Open-Meteo</span>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>⚙ Settings</h2>
+        <button class="modal-close" id="modal-close">Done</button>
+      </div>
+      <div class="modal-content">
+        <!-- Theme Selection -->
+        <div class="setting-section">
+          <label class="setting-label">Theme</label>
+          <div class="theme-selector">
+            <button class="theme-btn active" data-theme="light">Light</button>
+            <button class="theme-btn" data-theme="auto">Auto</button>
+            <button class="theme-btn" data-theme="dark">Dark</button>
+          </div>
+        </div>
+
+        <!-- City Selection -->
+        <div class="setting-section">
+          <label class="setting-label">City</label>
+          <input type="text" class="city-search" id="city-search" placeholder="Search city...">
+          <div class="city-list" id="city-list">
+            <!-- Cities will be inserted here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data-api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

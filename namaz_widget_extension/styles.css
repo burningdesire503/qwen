@@ -1,0 +1,344 @@
+/* CSS Variables for theming */
+:root {
+  --bg-color: #F7F5F0;
+  --card-color: #FFFFFF;
+  --text-color: #2C3E2D;
+  --subtext-color: #829383;
+  --accent-color: #B89968;
+  --border-color: #E6E0D4;
+  --active-row-color: #EBE6DA;
+}
+
+[data-theme="dark"] {
+  --bg-color: #141A15;
+  --card-color: #1C241E;
+  --text-color: #E8E4D8;
+  --subtext-color: #8A968C;
+  --accent-color: #D4AF37;
+  --border-color: #2A362D;
+  --active-row-color: #242E26;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Georgia, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  width: 420px;
+  min-height: 460px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.widget-container {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Header */
+.header {
+  padding: 8px 12px 4px;
+}
+
+.date-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.date {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.hijri-date {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--accent-color);
+}
+
+.clock {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.city-name {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 11px;
+  color: var(--subtext-color);
+}
+
+/* Separator */
+.separator {
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 8px 12px;
+}
+
+/* Weather Card */
+.weather-card {
+  background-color: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  margin: 0 12px 8px;
+  padding: 8px 12px;
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.weather-icon {
+  font-size: 26px;
+  color: var(--accent-color);
+}
+
+.weather-info {
+  flex: 1;
+}
+
+.weather-temp {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.weather-feels {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 10px;
+  color: var(--subtext-color);
+}
+
+.weather-detail {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: var(--subtext-color);
+}
+
+/* Prayer List */
+.prayer-list {
+  flex: 1;
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prayer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.prayer-row.active {
+  background-color: var(--active-row-color);
+}
+
+.prayer-row.active .prayer-name,
+.prayer-row.active .prayer-time {
+  font-weight: bold;
+}
+
+.prayer-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.prayer-icon {
+  font-size: 16px;
+}
+
+.prayer-name {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: var(--text-color);
+}
+
+.prayer-time {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: var(--text-color);
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 16px 8px;
+}
+
+.settings-btn {
+  background-color: var(--accent-color);
+  color: var(--bg-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.settings-btn:hover {
+  background-color: var(--active-row-color);
+}
+
+.source-text {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 10px;
+  color: var(--subtext-color);
+}
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal {
+  background-color: var(--bg-color);
+  border-radius: 12px;
+  width: 380px;
+  max-height: 580px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--accent-color);
+}
+
+.modal-close {
+  background-color: var(--accent-color);
+  color: var(--bg-color);
+  border: none;
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.modal-content {
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.setting-section {
+  margin-bottom: 12px;
+}
+
+.setting-label {
+  display: block;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 8px;
+}
+
+.theme-selector {
+  display: flex;
+  gap: 8px;
+}
+
+.theme-btn {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-color);
+  color: var(--text-color);
+  border-radius: 6px;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.theme-btn.active {
+  background-color: var(--accent-color);
+  color: var(--bg-color);
+  border-color: var(--accent-color);
+}
+
+.city-search {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--card-color);
+  color: var(--text-color);
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.city-list {
+  max-height: 130px;
+  overflow-y: auto;
+  background-color: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.city-item {
+  padding: 8px 12px;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 11px;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.city-item:hover {
+  background-color: var(--active-row-color);
+}
+
+.city-item.selected {
+  background-color: var(--active-row-color);
+  font-weight: bold;
+}
