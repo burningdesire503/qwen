@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Namaz Widget",
+  "version": "1.0.0",
+  "description": "A sleek widget for Islamic prayer times & local weather with serene Islamic aesthetic.",
+  "permissions": [
+    "storage",
+    "geolocation"
+  ],
+  "host_permissions": [
+    "https://api.aladhan.com/*",
+    "https://api.open-meteo.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon48.png",
+      "96": "icons/icon96.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Namaz Widget"
+  },
+  "icons": {
+    "48": "icons/icon48.png",
+    "96": "icons/icon96.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
